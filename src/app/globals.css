@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #0F2447;
+  --color-navy-deep: #09172E;
+  --color-navy-light: #1B3663;
+  --color-gold: #C99B3B;
+  --color-gold-dark: #A87D28;
+  --color-gold-soft: #FBF5E6;
+  --color-steel: #334155;
+  --color-slate-muted: #64748B;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Accessible high-contrast focus ring */
+:focus-visible {
+  outline: 2px solid #C99B3B;
+  outline-offset: 2px;
+}
+
+/* Architectural blueprint grid overlay */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-architectural-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(15, 36, 71, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 36, 71, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Shimmer animation for Discover More CTA */
+@keyframes roofera-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  animation: roofera-shimmer 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Coachmark subtle vertical float */
+@keyframes coachmark-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-coachmark {
+  animation: coachmark-float 1.8s ease-in-out infinite;
+}
+
+/* 3D card flip helpers for Project Reference Showcase */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}

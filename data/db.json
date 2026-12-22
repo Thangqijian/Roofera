@@ -1,0 +1,448 @@
+{
+  "leads": [
+    {
+      "id": "lead-946ae780-db7e-447c-bb69-5a917f6af373",
+      "createdAt": "2026-12-21T13:09:51.124Z",
+      "status": "pending",
+      "claimedBy": null,
+      "claimedAt": null,
+      "specs": {
+        "roofingSystem": "Architectural Curved Seam",
+        "insulation": "Fibreglass",
+        "linearDeck": "Standard Metal Liner Panel",
+        "cappingFlashing": "Parapet Capping & Apron Flashing",
+        "foam": "PU Acoustic Foam",
+        "coating": "Colorbond",
+        "category": "Warehouse Project"
+      },
+      "attachment": null,
+      "customer": {
+        "name": "Thang Qi jian",
+        "company": "asdasdasd",
+        "phone": "0122621008",
+        "email": "tqj0330@gmail.com",
+        "location": "asdasd",
+        "quotationDeadline": "2026-12-23"
+      }
+    },
+    {
+      "id": "lead-demo-1001",
+      "createdAt": "2026-12-20T09:15:00.000Z",
+      "status": "claimed",
+      "claimedBy": "Marius (Lim Xin Hong)",
+      "claimedAt": "2026-12-21T13:10:27.237Z",
+      "specs": {
+        "category": "Warehouse Project",
+        "roofingSystem": "Cliplock",
+        "insulation": "Rock Wool",
+        "linearDeck": "Acoustic Perforated Liner",
+        "cappingFlashing": "Custom Ridge Cap & Valley Gutter",
+        "foam": "PE Closure Foam Strip",
+        "coating": "Colorbond"
+      },
+      "attachment": {
+        "name": "Bukit_Raja_Warehouse_Roof_BQ.pdf",
+        "size": 2457600,
+        "type": "application/pdf"
+      },
+      "customer": {
+        "name": "Ir. Tan Wei Ming",
+        "company": "Apex Logistics Development Sdn Bhd",
+        "phone": "012-388 9412",
+        "email": "wm.tan@apexlogistics.com.my",
+        "location": "Bukit Raja, Klang, Selangor",
+        "quotationDeadline": "2026-12-30"
+      }
+    },
+    {
+      "id": "lead-demo-1002",
+      "createdAt": "2026-12-19T14:40:00.000Z",
+      "status": "claimed",
+      "claimedBy": "Marius (Lim Xin Hong)",
+      "claimedAt": "2026-12-19T14:52:00.000Z",
+      "specs": {
+        "category": "Factory Project",
+        "roofingSystem": "Standing Seam System",
+        "insulation": "Fibreglass",
+        "linearDeck": "Standard Metal Liner Panel",
+        "cappingFlashing": null,
+        "foam": "PU Acoustic Foam",
+        "coating": "Zincalume"
+      },
+      "attachment": null,
+      "customer": {
+        "name": "Siti Nurhaliza binti Ahmad",
+        "company": "Nusantara Precision Manufacturing",
+        "phone": "019-772 4510",
+        "email": "procurement@nusantaraprecision.my",
+        "location": "Bandar Enstek, Negeri Sembilan",
+        "quotationDeadline": "2027-01-08"
+      }
+    }
+  ],
+  "contacts": [
+    {
+      "id": "contact-marius",
+      "name": "Marius (Lim Xin Hong)",
+      "role": "Business Development Executive",
+      "department": "Business Development",
+      "phone": "011-7576 0329",
+      "whatsapp": "601175760329",
+      "email": "marius@roofera.com.my",
+      "avatarUrl": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+      "isHQ": false
+    },
+    {
+      "id": "contact-hq",
+      "name": "Roofera Sdn Bhd (HQ)",
+      "role": "33, Jalan Anggerik Mokara 31/51, Kota Kemuning, 40460 Shah Alam, Selangor",
+      "department": "Headquarters & Technical Desk",
+      "phone": "012-221 2698",
+      "whatsapp": "60122212698",
+      "email": "neohx@roofera.com.my",
+      "avatarUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80",
+      "isHQ": true
+    },
+    {
+      "id": "contact-jason",
+      "name": "Jason Chong",
+      "role": "Senior Project Manager",
+      "department": "Industrial & Warehouse Projects",
+      "phone": "016-442 8190",
+      "whatsapp": "60164428190",
+      "email": "jason.chong@roofera.com.my",
+      "avatarUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+      "isHQ": false
+    },
+    {
+      "id": "contact-sarah",
+      "name": "Sarah Lim",
+      "role": "Technical Drafting & QS Lead",
+      "department": "Shop Drawings & Specifications",
+      "phone": "017-829 3315",
+      "whatsapp": "60178293315",
+      "email": "sarah.lim@roofera.com.my",
+      "avatarUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+      "isHQ": false
+    }
+  ],
+  "analytics": {
+    "pageViews": {
+      "/": 157,
+      "/select": 104,
+      "/contact": 68,
+      "/admin": 20
+    },
+    "funnelSteps": {
+      "step1": 104,
+      "step2": 84,
+      "step3": 73,
+      "step4": 65,
+      "step5": 60,
+      "step6": 53,
+      "submitted": 29
+    },
+    "recentEvents": [
+      {
+        "id": "evt-seed-1",
+        "type": "page_view",
+        "target": "/",
+        "timestamp": "2026-12-20T08:50:00.000Z"
+      },
+      {
+        "id": "evt-seed-2",
+        "type": "funnel_step",
+        "target": "step1",
+        "timestamp": "2026-12-20T09:05:00.000Z"
+      },
+      {
+        "id": "evt-seed-3",
+        "type": "funnel_step",
+        "target": "submitted",
+        "timestamp": "2026-12-20T09:15:00.000Z"
+      },
+      {
+        "id": "evt-6690f06f-414f-42b1-8b14-7ecdd3d11d00",
+        "type": "page_view",
+        "target": "/",
+        "timestamp": "2026-12-21T13:07:56.929Z"
+      },
+      {
+        "id": "evt-45b36e82-c27b-4ed1-8973-c3c70729db3a",
+        "type": "page_view",
+        "target": "/select",
+        "timestamp": "2026-12-21T13:08:35.473Z"
+      },
+      {
+        "id": "evt-13c1eb64-b91f-4c83-9162-e98a4afbe22d",
+        "type": "funnel_step",
+        "target": "step1",
+        "timestamp": "2026-12-21T13:08:36.629Z"
+      },
+      {
+        "id": "evt-072beedb-7e59-4318-ac3a-05fdee63e798",
+        "type": "funnel_step",
+        "target": "step2",
+        "timestamp": "2026-12-21T13:09:01.740Z"
+      },
+      {
+        "id": "evt-a65115a5-ee54-4baa-a12a-9044c946ef09",
+        "type": "funnel_step",
+        "target": "step3",
+        "timestamp": "2026-12-21T13:09:04.899Z"
+      },
+      {
+        "id": "evt-df595796-6d33-470c-9e29-aa5b3b8bd93b",
+        "type": "funnel_step",
+        "target": "step4",
+        "timestamp": "2026-12-21T13:09:06.445Z"
+      },
+      {
+        "id": "evt-8d427c18-3ac7-49d4-b152-1104ec8065ef",
+        "type": "funnel_step",
+        "target": "step5",
+        "timestamp": "2026-12-21T13:09:08.010Z"
+      },
+      {
+        "id": "evt-82a683ae-915e-454a-a11d-690eb2ff64fa",
+        "type": "funnel_step",
+        "target": "step6",
+        "timestamp": "2026-12-21T13:09:11.206Z"
+      },
+      {
+        "id": "evt-10ddf1af-8552-4563-b4dc-ab313b246a80",
+        "type": "funnel_step",
+        "target": "submitted",
+        "timestamp": "2026-12-21T13:09:51.124Z"
+      },
+      {
+        "id": "evt-d173e2c7-efc0-4de9-b904-1c5e27658b2f",
+        "type": "page_view",
+        "target": "/admin",
+        "timestamp": "2026-12-21T13:10:00.170Z"
+      },
+      {
+        "id": "evt-de82d772-59c6-4cb8-960b-93b6e90c2caf",
+        "type": "page_view",
+        "target": "/contact",
+        "timestamp": "2026-12-21T13:10:34.118Z"
+      },
+      {
+        "id": "evt-97da7b8a-528b-496e-af09-8ff0e8b746e4",
+        "type": "page_view",
+        "target": "/select",
+        "timestamp": "2026-12-21T13:10:35.495Z"
+      },
+      {
+        "id": "evt-70731f52-2890-4a07-93a0-0cc083578426",
+        "type": "funnel_step",
+        "target": "step1",
+        "timestamp": "2026-12-21T13:10:35.537Z"
+      },
+      {
+        "id": "evt-d86cddcc-cd2d-4064-89d9-d8c6ae4d9c7e",
+        "type": "page_view",
+        "target": "/",
+        "timestamp": "2026-12-21T13:10:36.733Z"
+      },
+      {
+        "id": "evt-44e5a567-f2e1-48d9-ab65-bbf240bde899",
+        "type": "page_view",
+        "target": "/select",
+        "timestamp": "2026-12-21T13:11:01.817Z"
+      },
+      {
+        "id": "evt-89f23486-7fed-4eb4-829f-a1e03e68d0a7",
+        "type": "funnel_step",
+        "target": "step1",
+        "timestamp": "2026-12-21T13:11:01.842Z"
+      },
+      {
+        "id": "evt-b63c5b12-163d-46e5-b342-d3860974cc3a",
+        "type": "page_view",
+        "target": "/",
+        "timestamp": "2026-12-21T13:11:05.756Z"
+      },
+      {
+        "id": "evt-24ae7bb1-b670-420e-b120-db016b0c390f",
+        "type": "page_view",
+        "target": "/select",
+        "timestamp": "2026-12-21T13:11:58.513Z"
+      },
+      {
+        "id": "evt-a1a58ec7-44d7-4f4e-a6ba-e816f199b133",
+        "type": "funnel_step",
+        "target": "step1",
+        "timestamp": "2026-12-21T13:11:58.571Z"
+      },
+      {
+        "id": "evt-bca3ddbc-66e9-48a6-8caa-909f5b3ae87a",
+        "type": "page_view",
+        "target": "/contact",
+        "timestamp": "2026-12-21T13:12:01.669Z"
+      },
+      {
+        "id": "evt-8e591434-3b86-4d68-9c88-72161a9d20ad",
+        "type": "page_view",
+        "target": "/select",
+        "timestamp": "2026-12-21T13:12:16.580Z"
+      },
+      {
+        "id": "evt-5098f5f2-570f-455e-9193-f21fd63cc17c",
+        "type": "funnel_step",
+        "target": "step1",
+        "timestamp": "2026-12-21T13:12:16.629Z"
+      },
+      {
+        "id": "evt-5403c59e-5619-45c5-bd90-fa91e4cc6787",
+        "type": "page_view",
+        "target": "/contact",
+        "timestamp": "2026-12-21T13:12:18.904Z"
+      },
+      {
+        "id": "evt-d1ff8138-52ab-48a0-b01a-5784a9f534c0",
+        "type": "page_view",
+        "target": "/",
+        "timestamp": "2026-12-21T13:12:19.740Z"
+      },
+      {
+        "id": "evt-b0799674-bf0d-4aff-a33a-e04d989e7fa4",
+        "type": "page_view",
+        "target": "/select",
+        "timestamp": "2026-12-21T13:12:20.689Z"
+      },
+      {
+        "id": "evt-92f632b0-fb9b-4f70-be34-c3ad1ba622a1",
+        "type": "funnel_step",
+        "target": "step1",
+        "timestamp": "2026-12-21T13:12:20.712Z"
+      },
+      {
+        "id": "evt-8680c9b2-4192-4473-973d-a14b7bddea1a",
+        "type": "page_view",
+        "target": "/",
+        "timestamp": "2026-12-21T13:12:23.145Z"
+      },
+      {
+        "id": "evt-c652b88f-bc9d-4fb8-bc0a-a7d9b56ce7a5",
+        "type": "page_view",
+        "target": "/",
+        "timestamp": "2026-12-21T15:11:05.667Z"
+      },
+      {
+        "id": "evt-9f321067-bdae-4de3-b764-6afdbe78dad9",
+        "type": "page_view",
+        "target": "/select",
+        "timestamp": "2026-12-21T16:04:48.871Z"
+      },
+      {
+        "id": "evt-32ed6fa2-5f99-468d-9d55-ab228d8c2c4f",
+        "type": "funnel_step",
+        "target": "step1",
+        "timestamp": "2026-12-21T16:04:52.248Z"
+      },
+      {
+        "id": "evt-df54d25d-463f-4e2a-b0ce-8736f440f3f8",
+        "type": "page_view",
+        "target": "/",
+        "timestamp": "2026-12-21T16:05:36.724Z"
+      },
+      {
+        "id": "evt-9a872968-5588-4842-8d45-8f7eda99eef9",
+        "type": "page_view",
+        "target": "/contact",
+        "timestamp": "2026-12-21T16:05:47.812Z"
+      },
+      {
+        "id": "evt-77d334a1-2752-442f-97fc-e70a11c8e139",
+        "type": "page_view",
+        "target": "/select",
+        "timestamp": "2026-12-21T16:05:55.197Z"
+      },
+      {
+        "id": "evt-1aadc5a9-1038-4a8b-86e4-809eff321a85",
+        "type": "funnel_step",
+        "target": "step1",
+        "timestamp": "2026-12-21T16:05:55.229Z"
+      },
+      {
+        "id": "evt-477cfbb6-518d-4e53-9218-6f661fe8d980",
+        "type": "funnel_step",
+        "target": "step2",
+        "timestamp": "2026-12-21T16:06:48.271Z"
+      },
+      {
+        "id": "evt-bae53cb5-004f-4614-98e1-0bfc4e70e2c5",
+        "type": "funnel_step",
+        "target": "step3",
+        "timestamp": "2026-12-21T16:06:49.741Z"
+      },
+      {
+        "id": "evt-05635675-c49d-48ac-ae4f-218526e0b63b",
+        "type": "funnel_step",
+        "target": "step4",
+        "timestamp": "2026-12-21T16:06:51.352Z"
+      },
+      {
+        "id": "evt-97a66287-20aa-416b-af96-af643c0c8b33",
+        "type": "funnel_step",
+        "target": "step5",
+        "timestamp": "2026-12-21T16:06:52.933Z"
+      },
+      {
+        "id": "evt-49bce1b8-d98f-4fc6-9c2c-1e337d56672f",
+        "type": "funnel_step",
+        "target": "step6",
+        "timestamp": "2026-12-21T16:06:54.708Z"
+      },
+      {
+        "id": "evt-8cd083a1-eeb9-42f0-b1b0-370ef08c60d9",
+        "type": "page_view",
+        "target": "/contact",
+        "timestamp": "2026-12-21T16:07:26.850Z"
+      },
+      {
+        "id": "evt-32899ade-3003-4e50-b257-6fe27c40fddf",
+        "type": "page_view",
+        "target": "/",
+        "timestamp": "2026-12-22T02:01:23.004Z"
+      },
+      {
+        "id": "evt-6e480551-7847-45ab-90b7-993d98ebd725",
+        "type": "page_view",
+        "target": "/select",
+        "timestamp": "2026-12-22T02:28:38.840Z"
+      },
+      {
+        "id": "evt-81563472-1e08-4c60-a0af-30f96640656e",
+        "type": "funnel_step",
+        "target": "step1",
+        "timestamp": "2026-12-22T02:28:38.878Z"
+      },
+      {
+        "id": "evt-efc288d0-a935-4307-890b-767bc92f1281",
+        "type": "page_view",
+        "target": "/",
+        "timestamp": "2026-12-22T02:28:42.209Z"
+      },
+      {
+        "id": "evt-87d7b408-d405-4835-8229-8b9fa887437f",
+        "type": "page_view",
+        "target": "/select",
+        "timestamp": "2026-12-22T02:40:45.087Z"
+      },
+      {
+        "id": "evt-5ea2b68a-d5fa-4eea-8393-aa9ca1947bd7",
+        "type": "funnel_step",
+        "target": "step1",
+        "timestamp": "2026-12-22T02:40:45.152Z"
+      },
+      {
+        "id": "evt-8d942b10-6060-4861-9ef9-1256e0a50db6",
+        "type": "page_view",
+        "target": "/contact",
+        "timestamp": "2026-12-22T02:42:04.955Z"
+      }
+    ]
+  }
+}
