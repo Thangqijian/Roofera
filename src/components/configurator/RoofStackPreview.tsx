@@ -31,49 +31,55 @@ export function RoofStackPreview({
 
   return (
     <aside className="lg:col-span-4 lg:sticky lg:top-24">
-      <div className="rounded-2xl border border-slate-200 bg-[#09172E] text-white p-6 shadow-xl">
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white text-[#0F2447] p-6 shadow-lg">
+        {/* Bright Architectural Top Accent */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#C99B3B] to-[#0EA5E9]"
+        />
+
+        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-[#C99B3B]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#A87D28]">
               Live Assembly Stack
             </p>
-            <h2 className="mt-0.5 text-base font-bold text-white">
+            <h2 className="mt-0.5 text-base font-extrabold text-[#0F2447]">
               Roof Cross-Section Preview
             </h2>
           </div>
-          <span className="rounded-full bg-white/10 px-2.5 py-1 font-mono text-xs font-bold text-[#F3D28B]">
+          <span className="rounded-full bg-blue-50 border border-blue-200 px-2.5 py-1 font-mono text-xs font-bold text-[#1D4ED8]">
             {completedCount}/6
           </span>
         </div>
 
-        {/* Progress Bar */}
-        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+        {/* Bright Progress Bar */}
+        <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100">
           <motion.div
-            className="h-full rounded-full bg-[#C99B3B]"
+            className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#C99B3B]"
             initial={{ width: 0 }}
             animate={{ width: `${progressPct}%` }}
             transition={{ duration: 0.35 }}
           />
         </div>
 
-        {/* Stacked Physical Roof Layers */}
+        {/* Stacked Physical Roof Layers — Bright Vivid Surfaces */}
         <div className="mt-6 space-y-2.5">
           {/* Layer 1: Top Weather Skin (Roofing + Coating) */}
           <div
             className={`rounded-xl border p-3.5 transition-all ${
               specs.roofingSystem || specs.coating
-                ? "border-[#C99B3B]/70 bg-[#0F2447]"
-                : "border-dashed border-white/15 bg-white/5"
+                ? "border-blue-300 bg-blue-50/75 shadow-xs"
+                : "border-dashed border-slate-300 bg-slate-50/80"
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#F3D28B]">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700">
                 Top Weather Skin
               </span>
               {selectedCoatingOption?.swatch && (
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-slate-300">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold text-slate-700">
                   <span
-                    className="h-2.5 w-2.5 rounded-full border border-white/60"
+                    className="h-2.5 w-2.5 rounded-full border border-slate-400/70"
                     style={{ backgroundColor: selectedCoatingOption.swatch }}
                   />
                   {specs.coating}
@@ -81,14 +87,14 @@ export function RoofStackPreview({
               )}
             </div>
             <div
-              className="my-2 h-3 w-full rounded-sm opacity-90"
+              className="my-2 h-3.5 w-full rounded-md shadow-inner"
               style={{
-                backgroundColor: selectedCoatingOption?.swatch || "#1B3663",
+                backgroundColor: selectedCoatingOption?.swatch || "#3B82F6",
                 backgroundImage:
-                  "repeating-linear-gradient(90deg, transparent 0px, transparent 18px, rgba(255,255,255,0.28) 18px, rgba(255,255,255,0.28) 21px)",
+                  "repeating-linear-gradient(90deg, transparent 0px, transparent 18px, rgba(255,255,255,0.42) 18px, rgba(255,255,255,0.42) 21px)",
               }}
             />
-            <p className="text-xs font-bold text-white truncate">
+            <p className="text-xs font-bold text-[#0F2447] truncate">
               {specs.roofingSystem || "Step 1: Roofing System"}
             </p>
           </div>
@@ -97,19 +103,19 @@ export function RoofStackPreview({
           <div
             className={`rounded-xl border p-3 transition-all ${
               cappingChoice || specs.foam
-                ? "border-sky-400/40 bg-sky-950/40"
-                : "border-dashed border-white/15 bg-white/5"
+                ? "border-sky-300 bg-sky-50/85 shadow-xs"
+                : "border-dashed border-slate-300 bg-slate-50/80"
             }`}
           >
-            <span className="font-mono text-[10px] uppercase tracking-wider text-sky-300">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-sky-700">
               Perimeter Flashing &amp; Seal
             </span>
-            <p className="mt-1 text-xs font-semibold text-white truncate">
+            <p className="mt-1 text-xs font-bold text-[#0F2447] truncate">
               {cappingChoice
                 ? specs.cappingFlashing || "Standard Supply (No Custom Capping)"
                 : "Step 4: Capping & Flashing"}
             </p>
-            <p className="text-[11px] text-slate-300 truncate">
+            <p className="text-[11px] font-medium text-slate-600 truncate">
               {specs.foam || "Step 5: Foam Weather Seal"}
             </p>
           </div>
@@ -118,14 +124,14 @@ export function RoofStackPreview({
           <div
             className={`rounded-xl border p-3 transition-all ${
               specs.insulation
-                ? "border-amber-400/50 bg-amber-950/35"
-                : "border-dashed border-white/15 bg-white/5"
+                ? "border-amber-300 bg-amber-50/85 shadow-xs"
+                : "border-dashed border-slate-300 bg-slate-50/80"
             }`}
           >
-            <span className="font-mono text-[10px] uppercase tracking-wider text-amber-300">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-700">
               Thermal / Acoustic Core
             </span>
-            <p className="mt-1 text-xs font-semibold text-white truncate">
+            <p className="mt-1 text-xs font-bold text-[#0F2447] truncate">
               {specs.insulation || "Step 2: Insulation Layer"}
             </p>
           </div>
@@ -134,37 +140,37 @@ export function RoofStackPreview({
           <div
             className={`rounded-xl border p-3 transition-all ${
               specs.linearDeck
-                ? "border-slate-400/50 bg-slate-800/70"
-                : "border-dashed border-white/15 bg-white/5"
+                ? "border-emerald-300 bg-emerald-50/80 shadow-xs"
+                : "border-dashed border-slate-300 bg-slate-50/80"
             }`}
           >
-            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-300">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700">
               Interior Ceiling Liner
             </span>
-            <p className="mt-1 text-xs font-semibold text-white truncate">
+            <p className="mt-1 text-xs font-bold text-[#0F2447] truncate">
               {specs.linearDeck || "Step 3: Linear / Deck"}
             </p>
           </div>
         </div>
 
-        {/* Summary Footer */}
-        <div className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs">
+        {/* Bright Summary Footer */}
+        <div className="mt-5 space-y-2 border-t border-slate-100 pt-4 text-xs">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-slate-400">Coating</span>
-            <span className="font-semibold text-[#F3D28B] truncate">
+            <span className="text-slate-500 font-medium">Coating</span>
+            <span className="font-bold text-[#A87D28] truncate">
               {specs.coating || "Step 6 Pending"}
             </span>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-slate-400">Project Sector</span>
-            <span className="font-semibold text-white truncate">
+            <span className="text-slate-500 font-medium">Project Sector</span>
+            <span className="font-bold text-[#0F2447] truncate">
               {specs.category || "Selected at next step"}
             </span>
           </div>
           {attachment && (
             <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-400">BQ / Drawing</span>
-              <span className="font-mono text-[11px] text-slate-200 truncate max-w-[160px]">
+              <span className="text-slate-500 font-medium">BQ / Drawing</span>
+              <span className="font-mono text-[11px] font-semibold text-blue-700 truncate max-w-[160px]">
                 {attachment.name}
               </span>
             </div>

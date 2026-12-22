@@ -94,6 +94,76 @@ body {
   animation: coachmark-float 1.8s ease-in-out infinite;
 }
 
+/* Sequential left-to-right auto flash loop for achievement cards */
+@keyframes achievement-card-flash {
+  0%, 100% {
+    border-color: rgb(226 232 240);
+    box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  }
+  12%, 22% {
+    border-color: rgba(201, 155, 59, 0.85);
+    box-shadow: 0 10px 28px -6px rgba(201, 155, 59, 0.28);
+  }
+  34% {
+    border-color: rgb(226 232 240);
+    box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  }
+}
+
+@keyframes achievement-sweep-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  26% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes achievement-pill-flash {
+  0%, 34%, 100% {
+    background-color: rgb(226 232 240);
+  }
+  12%, 22% {
+    background-color: #C99B3B;
+  }
+}
+
+.achievement-auto-flash {
+  position: relative;
+  overflow: hidden;
+  animation: achievement-card-flash 4.4s ease-in-out infinite;
+}
+
+.achievement-auto-flash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 155, 59, 0.22) 48%,
+    rgba(255, 255, 255, 0.55) 55%,
+    transparent 100%
+  );
+  animation: achievement-sweep-sheen 4.4s ease-in-out infinite;
+  animation-delay: inherit;
+  pointer-events: none;
+}
+
+.achievement-pill-pulse {
+  animation: achievement-pill-flash 4.4s ease-in-out infinite;
+}
+
 /* 3D card flip helpers for Project Reference Showcase */
 .perspective-1200 {
   perspective: 1200px;
