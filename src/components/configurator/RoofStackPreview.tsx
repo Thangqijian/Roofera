@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Check, Pencil } from "lucide-react";
 import type { LeadSpecs, LeadAttachment } from "@/types/roofera";
 import { COATING_OPTIONS } from "@/data/configurator";
 
@@ -8,51 +9,89 @@ interface RoofStackPreviewProps {
   specs: LeadSpecs;
   cappingChoice: string;
   attachment: LeadAttachment | null;
+  currentStep: number;
+  onJumpToStep: (stepNum: number) => void;
 }
 
 export function RoofStackPreview({
   specs,
   cappingChoice,
   attachment,
+  currentStep,
+  onJumpToStep,
 }: RoofStackPreviewProps) {
-  const completedCount = [
-    Boolean(specs.roofingSystem),
-    Boolean(specs.insulation),
-    Boolean(specs.linearDeck),
-    Boolean(cappingChoice),
-    Boolean(specs.foam),
-    Boolean(specs.coating),
-  ].filter(Boolean).length;
-
-  const progressPct = Math.round((completedCount / 6) * 100);
   const selectedCoatingOption = COATING_OPTIONS.find(
     (c) => c.value === specs.coating
   );
 
+  const summaryRows = [
+    {
+      stepNum: 1,
+      label: "Roofing System",
+      value: specs.roofingSystem || null,
+      swatch: undefined,
+    },
+    {
+      stepNum: 2,
+      label: "Insulation",
+      value: specs.insulation || null,
+      swatch: undefined,
+    },
+    {
+      stepNum: 3,
+      label: "Linear / Deck",
+      value: specs.linearDeck || null,
+      swatch: undefined,
+    },
+    {
+      stepNum: 4,
+      label: "Capping / Flashing",
+      value: cappingChoice
+        ? specs.cappingFlashing || "Skip (Roof Sheets Only)"
+        : null,
+      swatch: undefined,
+    },
+    {
+      stepNum: 5,
+      label: "Foam",
+      value: specs.foam || null,
+      swatch: undefined,
+    },
+    {
+      stepNum: 6,
+      label: "Coating",
+      value: specs.coating || null,
+      swatch: selectedCoatingOption?.swatch,
+    },
+  ];
+
+  const completedCount = summaryRows.filter((row) => Boolean(row.value)).length;
+  const progressPct = Math.round((completedCount / 6) * 100);
+
   return (
     <aside className="lg:col-span-4 lg:sticky lg:top-24">
       <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white text-[#0F2447] p-6 shadow-lg">
-        {/* Bright Architectural Top Accent */}
+        {/* Subtle Brand Top Accent */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#C99B3B] to-[#0EA5E9]"
+          className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0F2447] via-[#2563EB] to-[#C99B3B]"
         />
 
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#A87D28]">
-              Live Assembly Stack
+            <p className="text-xs font-bold uppercase tracking-wider text-[#A87D28]">
+              Selection Checklist
             </p>
-            <h2 className="mt-0.5 text-base font-extrabold text-[#0F2447]">
-              Roof Cross-Section Preview
+            <h2 className="mt-0.5 text-lg font-extrabold text-[#0F2447]">
+              Your Quote Summary
             </h2>
           </div>
-          <span className="rounded-full bg-blue-50 border border-blue-200 px-2.5 py-1 font-mono text-xs font-bold text-[#1D4ED8]">
-            {completedCount}/6
+          <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+            {completedCount} of 6
           </span>
         </div>
 
-        {/* Bright Progress Bar */}
+        {/* Clean Progress Bar */}
         <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100">
           <motion.div
             className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#C99B3B]"
@@ -62,119 +101,112 @@ export function RoofStackPreview({
           />
         </div>
 
-        {/* Stacked Physical Roof Layers — Bright Vivid Surfaces */}
-        <div className="mt-6 space-y-2.5">
-          {/* Layer 1: Top Weather Skin (Roofing + Coating) */}
-          <div
-            className={`rounded-xl border p-3.5 transition-all ${
-              specs.roofingSystem || specs.coating
-                ? "border-blue-300 bg-blue-50/75 shadow-xs"
-                : "border-dashed border-slate-300 bg-slate-50/80"
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700">
-                Top Weather Skin
-              </span>
-              {selectedCoatingOption?.swatch && (
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold text-slate-700">
+        {/* Exact Sequential Step 1 → Step 6 Summary List */}
+        <ol className="mt-5 space-y-2.5">
+          {summaryRows.map((row) => {
+            const isSelected = Boolean(row.value);
+            const isCurrent = row.stepNum === currentStep;
+            const canClick = isSelected || row.stepNum <= currentStep;
+
+            return (
+              <li key={row.stepNum}>
+                <button
+                  type="button"
+                  disabled={!canClick}
+                  onClick={() => canClick && onJumpToStep(row.stepNum)}
+                  className={`group flex w-full items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-all ${
+                    isCurrent
+                      ? "border-[#2563EB] bg-blue-50/70 shadow-xs cursor-pointer"
+                      : isSelected
+                      ? "border-slate-200 bg-slate-50/80 hover:border-[#C99B3B] hover:bg-[#FBF5E6]/50 cursor-pointer"
+                      : "border-dashed border-slate-200 bg-white text-slate-400 cursor-default"
+                  }`}
+                >
+                  {/* Step Number / Check Badge */}
                   <span
-                    className="h-2.5 w-2.5 rounded-full border border-slate-400/70"
-                    style={{ backgroundColor: selectedCoatingOption.swatch }}
-                  />
-                  {specs.coating}
-                </span>
-              )}
-            </div>
-            <div
-              className="my-2 h-3.5 w-full rounded-md shadow-inner"
-              style={{
-                backgroundColor: selectedCoatingOption?.swatch || "#3B82F6",
-                backgroundImage:
-                  "repeating-linear-gradient(90deg, transparent 0px, transparent 18px, rgba(255,255,255,0.42) 18px, rgba(255,255,255,0.42) 21px)",
-              }}
-            />
-            <p className="text-xs font-bold text-[#0F2447] truncate">
-              {specs.roofingSystem || "Step 1: Roofing System"}
-            </p>
-          </div>
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors ${
+                      isSelected
+                        ? "bg-emerald-600 text-white"
+                        : isCurrent
+                        ? "bg-[#2563EB] text-white"
+                        : "bg-slate-100 text-slate-400"
+                    }`}
+                  >
+                    {isSelected ? (
+                      <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
+                    ) : (
+                      row.stepNum
+                    )}
+                  </span>
 
-          {/* Layer 2: Capping & Foam Seal */}
-          <div
-            className={`rounded-xl border p-3 transition-all ${
-              cappingChoice || specs.foam
-                ? "border-sky-300 bg-sky-50/85 shadow-xs"
-                : "border-dashed border-slate-300 bg-slate-50/80"
-            }`}
-          >
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-sky-700">
-              Perimeter Flashing &amp; Seal
-            </span>
-            <p className="mt-1 text-xs font-bold text-[#0F2447] truncate">
-              {cappingChoice
-                ? specs.cappingFlashing || "Standard Supply (No Custom Capping)"
-                : "Step 4: Capping & Flashing"}
-            </p>
-            <p className="text-[11px] font-medium text-slate-600 truncate">
-              {specs.foam || "Step 5: Foam Weather Seal"}
-            </p>
-          </div>
+                  {/* Step Label & Selected Value */}
+                  <div className="min-w-0 flex-1">
+                    <p
+                      className={`text-[11px] font-semibold ${
+                        isCurrent
+                          ? "text-blue-700"
+                          : isSelected
+                          ? "text-slate-500"
+                          : "text-slate-400"
+                      }`}
+                    >
+                      Step {row.stepNum} &middot; {row.label}
+                    </p>
+                    <p
+                      className={`mt-0.5 flex items-center gap-1.5 text-sm truncate ${
+                        isSelected
+                          ? "font-bold text-[#0F2447]"
+                          : isCurrent
+                          ? "font-semibold text-blue-800"
+                          : "font-medium text-slate-400"
+                      }`}
+                    >
+                      {row.swatch && (
+                        <span
+                          aria-hidden="true"
+                          className="h-3 w-3 shrink-0 rounded-full border border-slate-300"
+                          style={{ backgroundColor: row.swatch }}
+                        />
+                      )}
+                      <span className="truncate">
+                        {row.value ||
+                          (isCurrent ? "Choosing now..." : "Pending selection")}
+                      </span>
+                    </p>
+                  </div>
 
-          {/* Layer 3: Insulation */}
-          <div
-            className={`rounded-xl border p-3 transition-all ${
-              specs.insulation
-                ? "border-amber-300 bg-amber-50/85 shadow-xs"
-                : "border-dashed border-slate-300 bg-slate-50/80"
-            }`}
-          >
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-700">
-              Thermal / Acoustic Core
-            </span>
-            <p className="mt-1 text-xs font-bold text-[#0F2447] truncate">
-              {specs.insulation || "Step 2: Insulation Layer"}
-            </p>
-          </div>
+                  {/* Subtle Edit Hint on Completed Steps */}
+                  {isSelected && !isCurrent && (
+                    <Pencil
+                      className="h-3.5 w-3.5 shrink-0 text-slate-400 opacity-0 transition-opacity group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ol>
 
-          {/* Layer 4: Linear Deck */}
-          <div
-            className={`rounded-xl border p-3 transition-all ${
-              specs.linearDeck
-                ? "border-emerald-300 bg-emerald-50/80 shadow-xs"
-                : "border-dashed border-slate-300 bg-slate-50/80"
-            }`}
-          >
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700">
-              Interior Ceiling Liner
-            </span>
-            <p className="mt-1 text-xs font-bold text-[#0F2447] truncate">
-              {specs.linearDeck || "Step 3: Linear / Deck"}
-            </p>
-          </div>
-        </div>
-
-        {/* Bright Summary Footer */}
+        {/* Footer Project Info */}
         <div className="mt-5 space-y-2 border-t border-slate-100 pt-4 text-xs">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-slate-500 font-medium">Coating</span>
-            <span className="font-bold text-[#A87D28] truncate">
-              {specs.coating || "Step 6 Pending"}
-            </span>
-          </div>
           <div className="flex items-center justify-between gap-2">
             <span className="text-slate-500 font-medium">Project Sector</span>
             <span className="font-bold text-[#0F2447] truncate">
-              {specs.category || "Selected at next step"}
+              {specs.category || "Chosen at final step"}
             </span>
           </div>
           {attachment && (
             <div className="flex items-center justify-between gap-2">
               <span className="text-slate-500 font-medium">BQ / Drawing</span>
-              <span className="font-mono text-[11px] font-semibold text-blue-700 truncate max-w-[160px]">
+              <span className="font-semibold text-blue-700 truncate max-w-[170px]">
                 {attachment.name}
               </span>
             </div>
           )}
+          <p className="pt-1 text-[11px] text-slate-400">
+            Click any completed step above to jump back and change your choice.
+          </p>
         </div>
       </div>
     </aside>

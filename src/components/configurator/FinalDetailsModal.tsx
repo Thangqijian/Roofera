@@ -46,6 +46,8 @@ interface FinalDetailsModalProps {
   onAttachmentChange: (att: LeadAttachment | null) => void;
   customer: LeadCustomer;
   onCustomerChange: (updater: (prev: LeadCustomer) => LeadCustomer) => void;
+  pdpaConsent: boolean;
+  onPdpaChange: (checked: boolean) => void;
   error: string | null;
   onClose: () => void;
   onProceedToReview: () => void;
@@ -59,6 +61,8 @@ export function FinalDetailsModal({
   onAttachmentChange,
   customer,
   onCustomerChange,
+  pdpaConsent,
+  onPdpaChange,
   error,
   onClose,
   onProceedToReview,
@@ -103,7 +107,7 @@ export function FinalDetailsModal({
             {/* Modal Header */}
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-[#0F2447] px-6 py-4 text-white">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#C99B3B]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#F3D28B]">
                   Final Step &middot; Project Brief
                 </p>
                 <h2
@@ -421,6 +425,31 @@ export function FinalDetailsModal({
                     </div>
                   </div>
                 </div>
+              </div>
+
+              {/* 4. Malaysia PDPA Consent */}
+              <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
+                <label
+                  htmlFor="pdpa-consent-checkbox"
+                  className="flex items-start gap-3 cursor-pointer"
+                >
+                  <input
+                    id="pdpa-consent-checkbox"
+                    type="checkbox"
+                    checked={pdpaConsent}
+                    onChange={(e) => onPdpaChange(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#0F2447] accent-[#0F2447] cursor-pointer"
+                  />
+                  <span className="text-xs text-slate-600 leading-relaxed">
+                    I agree to Roofera Sdn Bhd collecting and using my details
+                    to prepare this roofing quotation in accordance with
+                    Malaysia&apos;s{" "}
+                    <strong className="text-[#0F2447]">
+                      Personal Data Protection Act (PDPA 2010)
+                    </strong>
+                    . <span className="text-red-600">*</span>
+                  </span>
+                </label>
               </div>
 
               {/* Validation Error */}

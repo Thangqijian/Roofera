@@ -9,6 +9,9 @@ import {
   PhoneCall,
   CheckCircle2,
   Compass,
+  Droplets,
+  VolumeX,
+  FileCheck2,
 } from "lucide-react";
 import { ProjectShowcase } from "@/components/home/ProjectShowcase";
 
@@ -44,16 +47,19 @@ const CORE_PILLARS = [
     title: "Zero-Leak Concealed Fixing",
     description:
       "Standing seam and Cliplock assemblies engineered without exposed screw penetrations to withstand Malaysian monsoon rainfall.",
+    icon: Droplets,
   },
   {
     title: "Multi-Layer Acoustic & Thermal Control",
     description:
       "Integrated rock wool, fibreglass, woven/aluminium foil, perforated liners, and foam closure seals for quieter, cooler interiors.",
+    icon: VolumeX,
   },
   {
     title: "End-to-End QS & Shop Drawing Support",
     description:
       "Attach your BQ or architectural drawings in Quote Builder so our technical desk prepares an accurate, specification-ready quote.",
+    icon: FileCheck2,
   },
 ];
 
@@ -123,7 +129,7 @@ export default function HomePage() {
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#C99B3B] to-[#0EA5E9]"
                 />
-                <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#A87D28]">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#A87D28]">
                   Full-System Engineering
                 </p>
                 <h2 className="mt-1.5 text-lg font-extrabold text-[#0F2447]">
@@ -228,18 +234,15 @@ export default function HomePage() {
                   <span>Since 2001 &middot; Amalan Tekun Heritage</span>
                 </div>
 
-                {/* Floating Inset Craftsmanship Photo (Bottom-Right) */}
+                {/* Floating Inset Craftsmanship Photo (Bottom-Right — Clean, No Overlay Text) */}
                 <div className="absolute bottom-0 right-4 sm:right-6 z-10 w-44 sm:w-56 overflow-hidden rounded-xl border-4 border-white bg-[#09172E] shadow-2xl">
                   <div className="aspect-[16/10] relative">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80"
-                      alt="Architectural standing seam roof craftsmanship detail"
+                      alt="Architectural metal roofing installation detail"
                       className="h-full w-full object-cover"
                     />
-                    <span className="absolute bottom-1.5 left-2 rounded bg-[#09172E]/85 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#F3D28B]">
-                      Precision Seam Detail
-                    </span>
                   </div>
                 </div>
               </div>
@@ -266,7 +269,7 @@ export default function HomePage() {
                       className="achievement-pill-pulse h-1.5 w-8 rounded-full bg-slate-200"
                     />
                   </div>
-                  <p className="mt-5 font-mono text-3xl font-extrabold tracking-tight text-[#0F2447]">
+                  <p className="mt-5 text-3xl font-extrabold tracking-tight text-[#0F2447]">
                     {stat.value}
                   </p>
                   <p className="mt-1 text-sm font-bold text-slate-900">
@@ -289,28 +292,31 @@ export default function HomePage() {
       <section className="bg-[#F8FAFC] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {CORE_PILLARS.map((pillar, idx) => (
-              <div
-                key={pillar.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-              >
-                <span className="font-mono text-xs font-bold text-[#C99B3B]">
-                  0{idx + 1} // STANDARD
-                </span>
-                <h3 className="mt-2 text-lg font-bold text-[#0F2447]">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  {pillar.description}
-                </p>
-              </div>
-            ))}
+            {CORE_PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                >
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#0F2447] border border-blue-100">
+                    <Icon className="h-5 w-5 text-[#2563EB]" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 text-lg font-bold text-[#0F2447]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
 
           {/* Bottom B2B Action Banner */}
           <div className="mt-12 rounded-2xl bg-[#0F2447] p-8 sm:p-10 text-white shadow-xl flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-widest text-[#C99B3B]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#F3D28B]">
                 Ready to Specify Your Next Roof?
               </p>
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">

@@ -235,7 +235,7 @@ export function ProjectShowcase() {
                         <span className="inline-flex items-center gap-2 rounded-full bg-[#C99B3B]/25 border border-[#C99B3B]/60 px-3 py-1 text-xs font-bold text-[#F3D28B]">
                           <span>{active.shortLabel.toUpperCase()}</span>
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-100 font-mono">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-100">
                           <MapPin
                             className="h-3.5 w-3.5 text-[#C99B3B]"
                             aria-hidden="true"
@@ -255,7 +255,7 @@ export function ProjectShowcase() {
 
                     <div className="mt-10 flex flex-col gap-4 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
-                        <p className="text-[11px] font-mono uppercase tracking-wider text-slate-300">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                           Recommended System
                         </p>
                         <p className="text-sm font-bold text-[#F3D28B] truncate">
@@ -287,10 +287,10 @@ export function ProjectShowcase() {
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
-                        <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#F3D28B]">
-                          {active.name} // Full Reference
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#F3D28B]">
+                          {active.name} &middot; Full Reference
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-200 font-mono">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200">
                           <MapPin
                             className="h-3.5 w-3.5 text-[#C99B3B]"
                             aria-hidden="true"
@@ -306,7 +306,7 @@ export function ProjectShowcase() {
                       {/* Specs Grid */}
                       <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                         <div className="rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5">
-                          <p className="text-[10px] font-mono uppercase tracking-wider text-slate-300">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                             Recommended System
                           </p>
                           <p className="mt-0.5 text-sm font-bold text-white">
@@ -314,7 +314,7 @@ export function ProjectShowcase() {
                           </p>
                         </div>
                         <div className="rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5">
-                          <p className="text-[10px] font-mono uppercase tracking-wider text-slate-300">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                             Preferred Coating
                           </p>
                           <p className="mt-0.5 text-sm font-bold text-[#F3D28B]">
@@ -343,7 +343,7 @@ export function ProjectShowcase() {
                     {/* Footer with Featured Reference + Single Flip Back Button */}
                     <div className="mt-6 flex flex-col gap-3 border-t border-white/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
-                        <p className="text-[10px] font-mono uppercase tracking-wider text-slate-300">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                           Featured Reference
                         </p>
                         <p className="text-xs sm:text-sm font-semibold text-white truncate">

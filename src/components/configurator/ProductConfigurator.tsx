@@ -68,6 +68,7 @@ export function ProductConfigurator() {
   const [stepError, setStepError] = useState<string | null>(null);
 
   const [showDetailsModal, setShowDetailsModal] = useState<boolean>(false);
+  const [pdpaConsent, setPdpaConsent] = useState<boolean>(false);
   const [detailsError, setDetailsError] = useState<string | null>(null);
 
   const [showReviewModal, setShowReviewModal] = useState<boolean>(false);
@@ -185,6 +186,12 @@ export function ProductConfigurator() {
       setDetailsError("Please choose your target quotation deadline.");
       return;
     }
+    if (!pdpaConsent) {
+      setDetailsError(
+        "Please agree to the Malaysia PDPA 2010 consent checkbox to proceed."
+      );
+      return;
+    }
 
     setDetailsError(null);
     setSubmitError(null);
@@ -272,6 +279,7 @@ export function ProductConfigurator() {
       quotationDeadline: "",
     });
     setCoachmarkReady(false);
+    setPdpaConsent(false);
     setStepError(null);
     setDetailsError(null);
     trackedStepsRef.current.clear();
@@ -356,8 +364,8 @@ export function ProductConfigurator() {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
             {/* Step Heading */}
             <div className="mb-6 border-b border-slate-100 pb-4">
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#C99B3B]">
-                Step 0{step} of 06
+              <span className="text-xs font-bold uppercase tracking-wider text-[#A87D28]">
+                Step {step} of 6
               </span>
               <h2 className="mt-1 text-xl font-extrabold text-[#0F2447] sm:text-2xl">
                 {currentMeta.title}
@@ -509,15 +517,22 @@ export function ProductConfigurator() {
           </div>
         </div>
 
-        {/* Sticky Live Roof Cross-Section Stack */}
+        {/* Sticky Sequential Quote Summary Sidebar */}
         <RoofStackPreview
           specs={specs}
           cappingChoice={cappingChoice}
           attachment={attachment}
+          currentStep={step}
+          onJumpToStep={(targetStep) => {
+            setStep(targetStep);
+            setCoachmarkReady(false);
+            setStepError(null);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
         />
       </div>
 
-      {/* Final Details Modal (Project Sector + Optional BQ + 6 Contact Fields) */}
+      {/* Final Details Modal (Project Sector + Optional BQ + 6 Contact Fields + PDPA) */}
       <FinalDetailsModal
         open={showDetailsModal}
         category={specs.category || ""}
@@ -529,6 +544,11 @@ export function ProductConfigurator() {
         onAttachmentChange={setAttachment}
         customer={customer}
         onCustomerChange={setCustomer}
+        pdpaConsent={pdpaConsent}
+        onPdpaChange={(checked) => {
+          setDetailsError(null);
+          setPdpaConsent(checked);
+        }}
         error={detailsError}
         onClose={() => setShowDetailsModal(false)}
         onProceedToReview={handleProceedToReview}
