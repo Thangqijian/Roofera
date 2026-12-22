@@ -164,6 +164,38 @@ body {
   animation: achievement-pill-flash 4.4s ease-in-out infinite;
 }
 
+/* Smooth shimmer skeleton loaders for images & map iframe */
+@keyframes skeleton-wave {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #e2e8f0 25%,
+    #f1f5f9 50%,
+    #e2e8f0 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.5s ease-in-out infinite;
+}
+
+.skeleton-shimmer-dark {
+  background: linear-gradient(
+    90deg,
+    #0f2447 25%,
+    #1e3a6d 50%,
+    #0f2447 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.5s ease-in-out infinite;
+}
+
 /* 3D card flip helpers for Project Reference Showcase */
 .perspective-1200 {
   perspective: 1200px;

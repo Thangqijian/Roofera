@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { Check, HelpCircle } from "lucide-react";
 import type { ConfigOptionItem } from "@/data/configurator";
+import { SmartImage } from "@/components/ui/SmartImage";
 
 function OptionThumbnail({
   src,
@@ -15,8 +15,6 @@ function OptionThumbnail({
   swatch?: string;
   isRecommendation?: boolean;
 }) {
-  const [failed, setFailed] = useState(false);
-
   if (isRecommendation) {
     return (
       <div
@@ -33,25 +31,22 @@ function OptionThumbnail({
     );
   }
 
-  if (failed || !src) {
-    return (
-      <div
-        className="h-28 w-full flex items-center justify-center bg-gradient-to-br from-[#0F2447] to-[#1B3663]"
-        style={swatch ? { backgroundColor: swatch } : undefined}
-        aria-hidden="true"
-      >
-        <span className="text-xs font-semibold text-white/75">{alt}</span>
-      </div>
-    );
-  }
-
   return (
-    /* eslint-disable-next-line @next/next/no-img-element */
-    <img
+    <SmartImage
       src={src}
       alt={alt}
-      onError={() => setFailed(true)}
+      tone="light"
+      containerClassName="relative h-28 w-full overflow-hidden"
       className="h-28 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+      fallback={
+        <div
+          className="h-28 w-full flex items-center justify-center bg-gradient-to-br from-[#0F2447] to-[#1B3663]"
+          style={swatch ? { backgroundColor: swatch } : undefined}
+          aria-hidden="true"
+        >
+          <span className="text-xs font-semibold text-white/75">{alt}</span>
+        </div>
+      }
     />
   );
 }

@@ -19,6 +19,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import type { ContactMember, ApiErrorEnvelope } from "@/types/roofera";
+import { SmartImage } from "@/components/ui/SmartImage";
 
 const HQ_MAP_QUERY =
   "33, Jalan Anggerik Mokara 31/51, Kota Kemuning, 40460 Shah Alam, Selangor";
@@ -46,28 +47,24 @@ function ContactAvatar({
   name: string;
   large?: boolean;
 }) {
-  const [imgFailed, setImgFailed] = useState(false);
-
   const sizeClass = large ? "h-16 w-16 text-lg" : "h-16 w-16 text-lg";
-
-  if (!src || imgFailed) {
-    return (
-      <div
-        className={`${sizeClass} shrink-0 rounded-2xl bg-[#0F2447] text-[#F3D28B] font-extrabold flex items-center justify-center border-2 border-[#C99B3B]/40`}
-        aria-hidden="true"
-      >
-        {getInitials(name)}
-      </div>
-    );
-  }
+  const initialsFallback = (
+    <div
+      className={`${sizeClass} shrink-0 rounded-2xl bg-[#0F2447] text-[#F3D28B] font-extrabold flex items-center justify-center border-2 border-[#C99B3B]/40`}
+      aria-hidden="true"
+    >
+      {getInitials(name)}
+    </div>
+  );
 
   return (
-    /* eslint-disable-next-line @next/next/no-img-element */
-    <img
+    <SmartImage
       src={src}
       alt={name}
-      onError={() => setImgFailed(true)}
-      className={`${sizeClass} shrink-0 rounded-2xl object-cover border-2 border-[#C99B3B]/40 bg-slate-100`}
+      tone="light"
+      containerClassName={`${sizeClass} relative shrink-0 overflow-hidden rounded-2xl border-2 border-[#C99B3B]/40 bg-slate-100`}
+      className="h-full w-full object-cover"
+      fallback={initialsFallback}
     />
   );
 }
@@ -77,6 +74,7 @@ export default function ContactPage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [mapLoaded, setMapLoaded] = useState<boolean>(false);
 
   const fetchContacts = useCallback(async () => {
     setLoading(true);
@@ -416,16 +414,29 @@ export default function ContactPage() {
                             </div>
                           </div>
 
-                          {/* Right: Interactive Embedded Google Map */}
+                          {/* Right: Interactive Embedded Google Map with Shimmer Loader */}
                           <div className="relative min-h-[290px] lg:col-span-5 lg:min-h-full bg-[#09172E] border-t border-white/10 lg:border-t-0 lg:border-l">
+                            {!mapLoaded && (
+                              <div
+                                aria-hidden="true"
+                                className="absolute inset-0 z-0 skeleton-shimmer-dark flex items-center justify-center"
+                              >
+                                <span className="rounded-full bg-[#09172E]/80 px-3.5 py-1.5 text-xs font-semibold text-slate-200 border border-white/15">
+                                  Loading Kota Kemuning Map...
+                                </span>
+                              </div>
+                            )}
                             <iframe
                               title="Roofera Sdn Bhd Headquarters Location Map"
                               src={HQ_MAP_EMBED_URL}
                               loading="lazy"
+                              onLoad={() => setMapLoaded(true)}
                               referrerPolicy="no-referrer-when-downgrade"
-                              className="h-full w-full min-h-[290px] border-0 grayscale-[15%] contrast-[1.05]"
+                              className={`relative z-10 h-full w-full min-h-[290px] border-0 grayscale-[15%] contrast-[1.05] transition-opacity duration-500 ${
+                                mapLoaded ? "opacity-100" : "opacity-0"
+                              }`}
                             />
-                            <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/15 bg-[#09172E]/85 px-3.5 py-2 backdrop-blur-md">
+                            <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between rounded-xl border border-white/15 bg-[#09172E]/85 px-3.5 py-2 backdrop-blur-md">
                               <span className="font-mono text-[11px] font-semibold text-white">
                                 Kota Kemuning, Shah Alam
                               </span>

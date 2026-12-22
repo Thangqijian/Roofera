@@ -14,6 +14,7 @@ import {
   FileCheck2,
 } from "lucide-react";
 import { ProjectShowcase } from "@/components/home/ProjectShowcase";
+import { SmartImage } from "@/components/ui/SmartImage";
 
 const ACHIEVEMENTS = [
   {
@@ -69,13 +70,16 @@ export default function HomePage() {
       {/* Hero Banner */}
       <section className="relative overflow-hidden bg-[#0F2447] text-white">
         <div className="absolute inset-0 z-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80"
-            alt=""
-            aria-hidden="true"
-            className="h-full w-full object-cover object-center opacity-20"
-          />
+          <div className="h-full w-full opacity-20">
+            <SmartImage
+              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80"
+              alt=""
+              ariaHidden
+              tone="dark"
+              containerClassName="relative h-full w-full"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-br from-[#09172E]/95 via-[#0F2447]/90 to-[#1B3663]/80"
@@ -216,15 +220,14 @@ export default function HomePage() {
               <div className="relative pb-8 sm:pb-10">
                 {/* Main Wide Metal Roofing Installation Photo */}
                 <div className="relative overflow-hidden rounded-2xl border border-slate-200 shadow-xl aspect-[16/10] bg-[#0F2447]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <SmartImage
                     src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=85"
                     alt="Roofera specialist team installing wide-span architectural metal roofing"
-                    className="h-full w-full object-cover"
+                    tone="dark"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#09172E]/50 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09172E]/50 via-transparent to-transparent"
                   />
                 </div>
 
@@ -237,11 +240,10 @@ export default function HomePage() {
                 {/* Floating Inset Craftsmanship Photo (Bottom-Right — Clean, No Overlay Text) */}
                 <div className="absolute bottom-0 right-4 sm:right-6 z-10 w-44 sm:w-56 overflow-hidden rounded-xl border-4 border-white bg-[#09172E] shadow-2xl">
                   <div className="aspect-[16/10] relative">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <SmartImage
                       src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80"
                       alt="Architectural metal roofing installation detail"
-                      className="h-full w-full object-cover"
+                      tone="dark"
                     />
                   </div>
                 </div>

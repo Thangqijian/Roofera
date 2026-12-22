@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Home,
@@ -17,6 +17,7 @@ import {
   PROJECT_REFERENCES,
   type ProjectIconKey,
 } from "@/data/projects";
+import { SmartImage } from "@/components/ui/SmartImage";
 
 const ICON_MAP: Record<ProjectIconKey, typeof Home> = {
   housing: Home,
@@ -36,6 +37,14 @@ export function ProjectShowcase() {
 
   const active = PROJECT_REFERENCES[activeIndex];
   const ActiveIcon = ICON_MAP[active.iconKey];
+
+  // Preload all 5 high-res sector backgrounds on mount so spinning the wheel swaps instantly
+  useEffect(() => {
+    PROJECT_REFERENCES.forEach((project) => {
+      const preload = new window.Image();
+      preload.src = project.imageUrl;
+    });
+  }, []);
 
   const spinToIndex = (targetIndex: number) => {
     const normalized = ((targetIndex % NODE_COUNT) + NODE_COUNT) % NODE_COUNT;
@@ -67,10 +76,11 @@ export function ProjectShowcase() {
             transition={{ duration: 0.55, ease: "easeOut" }}
             className="absolute inset-0"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <SmartImage
               src={active.imageUrl}
               alt={`${active.name} architectural roofing reference`}
+              tone="dark"
+              containerClassName="relative h-full w-full"
               className="h-full w-full object-cover object-center brightness-105 contrast-[1.03]"
             />
           </motion.div>
