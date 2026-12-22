@@ -20,6 +20,7 @@ import {
   Factory,
   Palmtree,
   Check,
+  PenLine,
 } from "lucide-react";
 import type { LeadAttachment, LeadCustomer } from "@/types/roofera";
 import { PROJECT_SECTORS, type ProjectSectorName } from "@/data/configurator";
@@ -42,6 +43,8 @@ interface FinalDetailsModalProps {
   open: boolean;
   category: string;
   onCategoryChange: (cat: string) => void;
+  customCategory: string;
+  onCustomCategoryChange: (val: string) => void;
   attachment: LeadAttachment | null;
   onAttachmentChange: (att: LeadAttachment | null) => void;
   customer: LeadCustomer;
@@ -57,6 +60,8 @@ export function FinalDetailsModal({
   open,
   category,
   onCategoryChange,
+  customCategory,
+  onCustomCategoryChange,
   attachment,
   onAttachmentChange,
   customer,
@@ -180,7 +185,59 @@ export function FinalDetailsModal({
                       </button>
                     );
                   })}
+
+                  {/* 6th Option: Other (User-Specified Sector) */}
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={category === "__OTHER__"}
+                    onClick={() => onCategoryChange("__OTHER__")}
+                    className={`flex items-center gap-2.5 rounded-xl border-2 px-3.5 py-2.5 text-left text-xs font-bold transition-all cursor-pointer ${
+                      category === "__OTHER__"
+                        ? "border-[#C99B3B] bg-[#FBF5E6] text-[#0F2447] shadow-xs"
+                        : "border-dashed border-slate-300 bg-slate-50/70 text-slate-700 hover:border-[#0F2447]/40 hover:bg-white"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
+                        category === "__OTHER__"
+                          ? "bg-[#0F2447] text-[#F3D28B]"
+                          : "bg-slate-200/70 text-slate-600"
+                      }`}
+                    >
+                      <PenLine className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <span className="truncate flex-1">Other (Specify)</span>
+                    {category === "__OTHER__" && (
+                      <Check
+                        className="h-3.5 w-3.5 shrink-0 text-[#C99B3B]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
                 </div>
+
+                {/* Custom Sector Text Input when "Other" is chosen */}
+                {category === "__OTHER__" && (
+                  <div className="mt-3">
+                    <label
+                      htmlFor="custom-sector-input"
+                      className="block text-xs font-semibold text-slate-700 mb-1"
+                    >
+                      Please specify your building / project type{" "}
+                      <span className="text-red-600">*</span>
+                    </label>
+                    <input
+                      id="custom-sector-input"
+                      type="text"
+                      required
+                      placeholder="e.g. Shopping Mall, School, Hospital, Mosque, Shoplot..."
+                      value={customCategory}
+                      onChange={(e) => onCustomCategoryChange(e.target.value)}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F2447]"
+                    />
+                  </div>
+                )}
               </div>
 
               {/* 2. Optional BQ / Drawing Upload */}

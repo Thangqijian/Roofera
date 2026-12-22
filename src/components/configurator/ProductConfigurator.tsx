@@ -68,6 +68,7 @@ export function ProductConfigurator() {
   const [stepError, setStepError] = useState<string | null>(null);
 
   const [showDetailsModal, setShowDetailsModal] = useState<boolean>(false);
+  const [customCategory, setCustomCategory] = useState<string>("");
   const [pdpaConsent, setPdpaConsent] = useState<boolean>(false);
   const [detailsError, setDetailsError] = useState<string | null>(null);
 
@@ -157,9 +158,20 @@ export function ProductConfigurator() {
     setStep((prev) => Math.max(1, prev - 1));
   };
 
+  const resolvedCategory =
+    specs.category === "__OTHER__"
+      ? customCategory.trim()
+      : specs.category || "";
+
   const handleProceedToReview = () => {
     if (!specs.category) {
       setDetailsError("Please select your Project Sector before continuing.");
+      return;
+    }
+    if (specs.category === "__OTHER__" && !customCategory.trim()) {
+      setDetailsError(
+        "Please enter your building or project type under Other (Specify)."
+      );
       return;
     }
     if (!customer.name.trim()) {
@@ -210,7 +222,7 @@ export function ProductConfigurator() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           specs: {
-            category: specs.category || undefined,
+            category: resolvedCategory || undefined,
             roofingSystem: specs.roofingSystem,
             insulation: specs.insulation || "Not specified",
             linearDeck: specs.linearDeck || "Not specified",
@@ -279,6 +291,7 @@ export function ProductConfigurator() {
       quotationDeadline: "",
     });
     setCoachmarkReady(false);
+    setCustomCategory("");
     setPdpaConsent(false);
     setStepError(null);
     setDetailsError(null);
@@ -519,7 +532,7 @@ export function ProductConfigurator() {
 
         {/* Sticky Sequential Quote Summary Sidebar */}
         <RoofStackPreview
-          specs={specs}
+          specs={{ ...specs, category: resolvedCategory }}
           cappingChoice={cappingChoice}
           attachment={attachment}
           currentStep={step}
@@ -540,6 +553,11 @@ export function ProductConfigurator() {
           setDetailsError(null);
           setSpecs((prev) => ({ ...prev, category: cat }));
         }}
+        customCategory={customCategory}
+        onCustomCategoryChange={(val) => {
+          setDetailsError(null);
+          setCustomCategory(val);
+        }}
         attachment={attachment}
         onAttachmentChange={setAttachment}
         customer={customer}
@@ -559,7 +577,7 @@ export function ProductConfigurator() {
         showReviewModal={showReviewModal}
         isSubmitting={isSubmitting}
         submitError={submitError}
-        specs={specs}
+        specs={{ ...specs, category: resolvedCategory }}
         attachment={attachment}
         customer={customer}
         submittedLead={submittedLead}
