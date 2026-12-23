@@ -17,6 +17,7 @@ import {
   ArrowRight,
   Users,
   Send,
+  Maximize2,
 } from "lucide-react";
 import type {
   LeadRequest,
@@ -258,6 +259,13 @@ export function LeadsSyncTab() {
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               {claimedCount} Claimed
             </span>
+            <Link
+              href="/agent-inbox"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#C99B3B] px-3.5 py-2 text-xs font-bold text-[#09172E] hover:bg-[#D8AD4F] transition-colors shadow-xs"
+            >
+              <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Full-Screen Demo</span>
+            </Link>
             <button
               type="button"
               onClick={loadData}

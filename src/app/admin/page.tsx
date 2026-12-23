@@ -8,6 +8,7 @@ import {
   BarChart3,
   Users,
   ArrowUpRight,
+  Maximize2,
 } from "lucide-react";
 import { LeadsSyncTab } from "@/components/admin/LeadsSyncTab";
 import { AnalyticsTab } from "@/components/admin/AnalyticsTab";
@@ -70,8 +71,15 @@ export default function AdminPage() {
 
             <div className="flex flex-wrap gap-2.5 shrink-0">
               <Link
-                href="/select"
+                href="/agent-inbox"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#C99B3B] px-4 py-2.5 text-xs font-bold text-[#09172E] hover:bg-[#D8AD4F] transition-colors"
+              >
+                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Full-Screen Inbox Demo</span>
+              </Link>
+              <Link
+                href="/select"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
               >
                 <span>Submit Test Quote</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
